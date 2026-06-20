@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
+import { Copy, Check, Share2 } from 'lucide-react'
 
 interface ShareReferralProps {
   referralLink: string
@@ -25,61 +27,97 @@ const ShareReferral = ({ referralLink, referralCode }: ShareReferralProps) => {
   }
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-8">
-      <h2 className="text-lg font-semibold text-gray-900 mb-4">
-        Share Your Referral
-      </h2>
-
-      {/* Referral Link */}
-      <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Your Referral Link
-        </label>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={referralLink}
-            readOnly
-            className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 text-gray-600 text-sm"
-          />
-          <button
-            onClick={() => handleCopy(referralLink, 'link')}
-            className={`px-5 py-2.5 rounded-lg text-sm font-medium min-w-[90px] transition-all cursor-pointer ${
-              copiedLink
-                ? 'bg-green-500 text-white'
-                : 'bg-blue-600 text-white hover:bg-blue-700'
-            }`}
-          >
-            {copiedLink ? '✓ Copied!' : 'Copy'}
-          </button>
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: 0.4 }}
+      className="bg-white/80 backdrop-blur-xl rounded-2xl shadow-sm border border-gray-100 p-8 mb-8 relative overflow-hidden"
+    >
+      <div className="absolute top-0 right-0 p-12 opacity-5 pointer-events-none">
+        <Share2 size={120} />
+      </div>
+      
+      <div className="flex items-center gap-3 mb-6 relative z-10">
+        <div className="p-2 bg-gradient-to-br from-blue-500 to-indigo-600 text-white rounded-xl shadow-sm">
+          <Share2 size={20} />
         </div>
+        <h2 className="text-xl font-bold text-gray-900 tracking-tight">
+          Share Your Referral
+        </h2>
       </div>
 
-      {/* Referral Code */}
-      <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Your Referral Code
-        </label>
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={referralCode}
-            readOnly
-            className="flex-1 px-4 py-2.5 border border-gray-300 rounded-lg bg-gray-50 text-gray-600 text-sm font-mono"
-          />
-          <button
-            onClick={() => handleCopy(referralCode, 'code')}
-            className={`px-5 py-2.5 rounded-lg text-sm font-medium min-w-[90px] transition-all cursor-pointer ${
-              copiedCode
-                ? 'bg-green-500 text-white'
-                : 'bg-blue-600 text-white hover:bg-blue-700'
-            }`}
-          >
-            {copiedCode ? '✓ Copied!' : 'Copy'}
-          </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+        {/* Referral Link */}
+        <div className="group">
+          <label className="block text-sm font-semibold text-gray-600 mb-2">
+            Your Referral Link
+          </label>
+          <div className="flex bg-white border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500 transition-all shadow-sm group-hover:shadow-md">
+            <input
+              type="text"
+              value={referralLink}
+              readOnly
+              className="flex-1 px-4 py-3 bg-transparent text-gray-600 text-sm outline-none"
+            />
+            <button
+              onClick={() => handleCopy(referralLink, 'link')}
+              className={`px-5 py-3 flex items-center justify-center gap-2 text-sm font-medium min-w-[110px] transition-all cursor-pointer ${
+                copiedLink
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border-l border-gray-200'
+              }`}
+            >
+              {copiedLink ? (
+                <>
+                  <Check size={16} />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Copy size={16} />
+                  Copy
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+
+        {/* Referral Code */}
+        <div className="group">
+          <label className="block text-sm font-semibold text-gray-600 mb-2">
+            Your Referral Code
+          </label>
+          <div className="flex bg-white border border-gray-200 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500 transition-all shadow-sm group-hover:shadow-md">
+            <input
+              type="text"
+              value={referralCode}
+              readOnly
+              className="flex-1 px-4 py-3 bg-transparent text-gray-800 text-sm font-mono font-bold tracking-wider outline-none"
+            />
+            <button
+              onClick={() => handleCopy(referralCode, 'code')}
+              className={`px-5 py-3 flex items-center justify-center gap-2 text-sm font-medium min-w-[110px] transition-all cursor-pointer ${
+                copiedCode
+                  ? 'bg-emerald-500 text-white'
+                  : 'bg-gray-50 text-gray-700 hover:bg-gray-100 border-l border-gray-200'
+              }`}
+            >
+              {copiedCode ? (
+                <>
+                  <Check size={16} />
+                  Copied!
+                </>
+              ) : (
+                <>
+                  <Copy size={16} />
+                  Copy
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }
 

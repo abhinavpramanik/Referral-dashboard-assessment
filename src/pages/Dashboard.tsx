@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
+import { motion } from 'framer-motion'
+import { Search, ArrowUpDown, Loader2 } from 'lucide-react'
 import { getReferrals } from '../api/referralApi'
 import type { ReferralData } from '../types/referral'
 import Navbar from '../components/Navbar'
@@ -65,12 +67,12 @@ const Dashboard = () => {
   // Loading State
   if (loading && !data) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50/50">
         <Navbar />
         <div className="flex items-center justify-center h-[calc(100vh-64px)]">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
-            <p className="mt-4 text-gray-500">Loading dashboard...</p>
+          <div className="text-center flex flex-col items-center">
+            <Loader2 className="animate-spin text-blue-600 mb-4" size={40} />
+            <p className="text-gray-500 font-medium">Loading dashboard...</p>
           </div>
         </div>
       </div>
@@ -80,15 +82,15 @@ const Dashboard = () => {
   // Error State
   if (error && !data) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50/50">
         <Navbar />
         <div className="flex items-center justify-center h-[calc(100vh-64px)]">
-          <div className="text-center">
-            <p className="text-red-500 text-lg">{error}</p>
+          <div className="text-center bg-white/80 backdrop-blur-md p-8 rounded-2xl shadow-sm border border-red-100">
+            <p className="text-red-500 text-lg font-medium mb-6">{error}</p>
             <button
               onClick={() => fetchDashboardData(searchTerm, sortOrder)}
-              className="mt-4 px-6 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700
-                         transition-colors font-medium cursor-pointer"
+              className="px-6 py-2.5 bg-blue-600 text-white rounded-xl hover:bg-blue-700
+                         transition-all font-medium cursor-pointer shadow-sm hover:shadow-md"
             >
               Retry
             </button>
@@ -100,7 +102,7 @@ const Dashboard = () => {
 
   // Data State
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-indigo-50/50">
       <Navbar />
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Overview Metric Cards */}
@@ -118,36 +120,43 @@ const Dashboard = () => {
         )}
 
         {/* Search + Sort Controls */}
-        <div className="flex flex-col sm:flex-row gap-4 mb-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.3 }}
+          className="flex flex-col sm:flex-row gap-4 mb-6"
+        >
           <div className="relative flex-1 sm:flex-none">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-              fill="none" stroke="currentColor" viewBox="0 0 24 24"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search by name or service…"
-              className="w-full sm:w-80 pl-10 pr-4 py-2.5 border border-gray-300 rounded-lg
-                         focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm
-                         outline-none transition-shadow"
+              className="w-full sm:w-80 pl-10 pr-4 py-2.5 bg-white/80 backdrop-blur-md border border-gray-200 rounded-xl
+                         focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 text-sm shadow-sm
+                         outline-none transition-all duration-200"
             />
           </div>
-          <select
-            value={sortOrder}
-            onChange={(e) => handleSort(e.target.value as 'asc' | 'desc')}
-            className="px-4 py-2.5 border border-gray-300 rounded-lg text-sm bg-white
-                       focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none
-                       cursor-pointer"
-          >
-            <option value="desc">Newest first</option>
-            <option value="asc">Oldest first</option>
-          </select>
-        </div>
+          <div className="relative">
+            <ArrowUpDown className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 z-10 pointer-events-none" />
+            <select
+              value={sortOrder}
+              onChange={(e) => handleSort(e.target.value as 'asc' | 'desc')}
+              className="pl-10 pr-10 py-2.5 bg-white/80 backdrop-blur-md border border-gray-200 rounded-xl text-sm shadow-sm
+                         focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none
+                         cursor-pointer transition-all duration-200 appearance-none min-w-[140px]"
+            >
+              <option value="desc">Newest first</option>
+              <option value="asc">Oldest first</option>
+            </select>
+            <div className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
+              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </motion.div>
 
         {/* Referral Table */}
         <ReferralTable referrals={paginatedReferrals} />
