@@ -6,8 +6,8 @@ A secure, high-performance, and responsive single-page web application (SPA) bui
 
 ## 🚀 Live Demo & Deployment
 
-*   **Vercel Live URL:** `[Vercel Live URL Placeholder - Insert Deployed URL Here]`
-*   **GitHub Repository:** `[GitHub Repository URL Placeholder - Insert Repository URL Here]`
+*   **Vercel Live URL:** `[https://referral-dashboard-assessment-phi.vercel.app/]`
+*   **GitHub Repository:** `[https://github.com/abhinavpramanik/Referral-dashboard-assessment]`
 
 ---
 
