@@ -26,4 +26,7 @@ dist-ssr
 # Assessment Plan and Context Docs
 plan.md
 context/
+
+# Environment files
 .env
+.env.local
