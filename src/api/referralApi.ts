@@ -105,7 +105,7 @@ interface GetReferralsParams {
 export const login = async (email: string, password: string): Promise<any> => {
   if (isMockEnabled) {
     await delay(300)
-    if (email === 'admin@example.com' && password === 'admin123') {
+    if (email === import.meta.env.VITE_LOGIN_EMAIL && password === import.meta.env.VITE_LOGIN_PASSWORD) {
       return {
         status: 200,
         data: { jwt_token: 'mock-jwt-token-admin-12345' },

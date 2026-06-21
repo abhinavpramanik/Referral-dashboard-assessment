@@ -26,3 +26,4 @@ dist-ssr
 # Assessment Plan and Context Docs
 plan.md
 context/
+.env
