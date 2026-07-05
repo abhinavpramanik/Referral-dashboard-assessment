@@ -99,6 +99,18 @@ const Login = () => {
             </div>
           )}
 
+          {/* Convenience Button */}
+          <button
+            type="button"
+            onClick={() => {
+              setEmail(import.meta.env.VITE_LOGIN_EMAIL || '')
+              setPassword(import.meta.env.VITE_LOGIN_PASSWORD || '')
+            }}
+            className="w-full py-2 bg-slate-100 text-slate-600 font-medium rounded-lg hover:bg-slate-200 transition-colors text-sm cursor-pointer border border-slate-200"
+          >
+            Use Demo Credentials
+          </button>
+
           {/* Submit Button */}
           <button
             type="submit"

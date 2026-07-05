@@ -1,5 +1,6 @@
 import axios from 'axios'
 import Cookies from 'js-cookie'
+import { formatCurrency } from '../utils/formatCurrency'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -151,17 +152,28 @@ export const getReferrals = async (params?: GetReferralsParams): Promise<any> =>
     }
 
     // 3. Compute dynamic overall metrics
-    const totalReferrals = MOCK_REFERRALS.length
-    const activeReferrals = MOCK_REFERRALS.filter(
+    const totalBalanceValue = filtered.reduce((sum, r) => sum + r.profit, 0)
+    const discountAmountValue = totalBalanceValue * 0.05
+    const commissionAmountValue = totalBalanceValue * 0.1
+    const totalEarningValue = totalBalanceValue - discountAmountValue - commissionAmountValue
+    const totalBankTransferValue = totalEarningValue * 0.8
+    const totalReferralValue = filtered.length
+
+    const activeReferralsCount = filtered.filter(
       (r) => new Date(r.date).getTime() >= new Date('2026-01-01').getTime()
     ).length
-    const totalProfit = MOCK_REFERRALS.reduce((sum, r) => sum + r.profit, 0)
+    const discountPercentageValue = totalReferralValue > 0 ? Math.round((activeReferralsCount / totalReferralValue) * 60) : 0
+    const commissionDiscountValue = totalReferralValue > 0 ? Math.round((activeReferralsCount / totalReferralValue) * 40) : 0
 
     const metrics = [
-      { label: 'Total Referrals', value: totalReferrals },
-      { label: 'Active Referrals', value: activeReferrals },
-      { label: 'Total Ref. Earnings', value: totalProfit },
-      { label: 'Conversion Rate', value: '12.5%' },
+      { label: 'Total Balance', value: formatCurrency(totalBalanceValue) },
+      { label: 'Discount Percentage', value: `${discountPercentageValue}%` },
+      { label: 'Total Referral', value: totalReferralValue.toString() },
+      { label: 'Discount Amount', value: formatCurrency(discountAmountValue) },
+      { label: 'Commission Amount', value: formatCurrency(commissionAmountValue) },
+      { label: 'Total Earning', value: formatCurrency(totalEarningValue) },
+      { label: 'Commission Discount', value: `${commissionDiscountValue}%` },
+      { label: 'Total Bank Transfer', value: formatCurrency(totalBankTransferValue) },
     ]
 
     // 4. Compute dynamic service summary
